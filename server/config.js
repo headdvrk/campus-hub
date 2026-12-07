@@ -28,7 +28,7 @@ function jwtSecret() {
 const config = {
   port: Number(env('PORT', '3000')),
   appName: env('APP_NAME', 'Campus Hub · ALT University'),
-  dbFile: path.resolve(ROOT, env('DB_FILE', 'data/campus.db')),
+  dbFile: env('DB_FILE') === ':memory:' ? ':memory:' : path.resolve(ROOT, env('DB_FILE', 'data/campus.db')),
   jwtSecret: jwtSecret(),
   tokenDays: Number(env('TOKEN_DAYS', '30')),
   // Origins of the Expo web app allowed to call the API (native apps send no Origin)

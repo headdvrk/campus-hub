@@ -1,0 +1,32 @@
+{
+  "baseline": "7914132eb500f6253c01524005cb3f1ab416b426",
+  "request": "GET /events",
+  "before": {
+    "status": 404,
+    "body": {
+      "error": "not_found"
+    },
+    "durationMs": 24
+  },
+  "after": {
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "title": "SQL Workshop",
+        "seats": 20
+      },
+      {
+        "id": 2,
+        "title": "AppStorm Meetup",
+        "seats": 35
+      },
+      {
+        "id": 3,
+        "title": "IT Hackathon",
+        "seats": 50
+      }
+    ],
+    "durationMs": 9
+  }
+}

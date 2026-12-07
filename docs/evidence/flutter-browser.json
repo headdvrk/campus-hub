@@ -1,0 +1,10 @@
+{
+  "runtime": "Flutter web debug, Chromium 134.0.6998.35, Linux, 390x844",
+  "dialogs": [
+    "SQL Workshop",
+    "AppStorm Meetup",
+    "IT Hackathon"
+  ],
+  "hotReload": "AppBar title changed, then original source restored via a second hot reload",
+  "pageErrors": []
+}

@@ -1,0 +1,26 @@
+{
+  "runtime": "Chromium, React Native Web production export, 390x844, Linux",
+  "metric": "component entry to first onLayout callback (not FPS or Profiler commit duration)",
+  "samples": {
+    "ScrollView": [
+      69.17,
+      92.94,
+      69.52,
+      70.85,
+      64.74
+    ],
+    "FlatList": [
+      16.61,
+      13.03,
+      12.66,
+      13.31,
+      13.73
+    ]
+  },
+  "median": {
+    "ScrollView": 69.52,
+    "FlatList": 13.31
+  },
+  "api": "17.39 / 3.92 / 2.93 / 3.14 / 5.4 · Медиана: 3.92 мс",
+  "scrolling": "Both lists scrolled without a page exception in five runs; subjective native smoothness was not measured."
+}

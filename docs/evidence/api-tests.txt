@@ -1,0 +1,88 @@
+
+> campus-hub@1.0.0 test:events
+> node --import tsx --test tests/events.test.ts
+
+[events] GET: start
+[events] GET: HTTP 200; 1 ms
+[events] GET: start
+[events] GET: HTTP 200; 1 ms
+[events] GET: start
+[events] GET: HTTP 404; 0 ms
+[events] GET: start
+[events] GET: HTTP 404; 0 ms
+[events] GET: start
+[events] GET: HTTP 404; 0 ms
+[events] GET: start
+[events] GET: HTTP 404; 0 ms
+✔ health, list, GET by id and not found contracts (48.569366ms)
+[events] GET: start
+[events] GET: HTTP 200; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 11 ms
+[events] POST: start
+[events] POST: HTTP 400; 2 ms
+[events] POST: start
+[events] POST: HTTP 400; 1 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 0 ms
+[events] POST: start
+[events] POST: HTTP 400; 1 ms
+[events] GET: start
+[events] GET: HTTP 200; 0 ms
+✔ invalid title/seats and malformed JSON do not mutate store (33.836878ms)
+[events] POST: start
+[events] POST: HTTP 201; 0 ms
+[events] DELETE: start
+[events] DELETE: HTTP 204; 0 ms
+[events] DELETE: start
+[events] DELETE: HTTP 404; 0 ms
+[events] POST: start
+[events] POST: HTTP 201; 0 ms
+[events] DELETE: start
+[events] DELETE: HTTP 204; 0 ms
+✔ POST 201, trim, zero seats, DELETE 204 empty body, no ID reuse (5.657923ms)
+✔ DELETE allowed by CORS for Expo web and auth health preserved (2.338843ms)
+[events] GET: start
+[events] GET: HTTP 200; 0 ms
+[events] POST: start
+[events] POST: HTTP 201; 0 ms
+[events] GET: start
+[events] GET: HTTP 200; 0 ms
+[events] DELETE: start
+[events] DELETE: HTTP 204; 0 ms
+[events] GET: start
+[events] GET: HTTP 404; 0 ms
+✔ client complete CRUD and HTTP errors (6.527122ms)
+✔ empty is success; HTTP 500 and malformed payload are errors (1.280359ms)
+✔ timeout, network failure, user cancellation and retry (21.478355ms)
+[events] POST: start
+[events] POST: HTTP 201; 1 ms
+[events] DELETE: start
+[events] DELETE: HTTP 204; 0 ms
+✔ request log contains status and duration, never body contents (3.968769ms)
+✔ LAN detection, explicit override, browser, emulator and tunnel (0.421986ms)
+[events] GET: start
+[events] GET: HTTP 200; 1 ms
+[events] GET: start
+[events] GET: HTTP 200; 0 ms
+✔ real server stop and restart recovers the same client (12.3739ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 529.479888

@@ -87,8 +87,9 @@ export function HomeScreen({ navigation }: Props) {
       subtitle={formatToday(language)}
       right={avatar}
     >
+      <PrimaryButton title={t('eventsTitle')} onPress={() => navigation.navigate('Events')} />
       <PrimaryButton
-        title="Іс-шараға тіркелу"
+        title={t('eventsRegister')}
         onPress={() => navigation.navigate('EventRegistration')}
       />
       <PrimaryButton

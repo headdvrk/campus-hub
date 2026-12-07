@@ -1,3 +1,5 @@
+import { EventsScreen } from '../screens/EventsScreen';
+import { EventsLabScreen } from '../screens/EventsLabScreen';
 import { EventRegistrationScreen } from '../screens/EventRegistrationScreen';
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -41,10 +43,12 @@ export function RootNavigator() {
   name="EventRegistration"
   component={EventRegistrationScreen}
   options={{
-    title: 'Іс-шараға тіркелу',
-    headerBackTitle: 'Артқа',
+    title: t('eventsRegister'),
+    headerBackTitle: t('back'),
   }}
 />
+<Stack.Screen name="Events" component={EventsScreen} options={{ headerShown: false }} />
+<Stack.Screen name="EventsLab" component={EventsLabScreen} options={{ headerShown: false }} />
 <Stack.Screen
   name="Favorites"
   component={FavoritesScreen}

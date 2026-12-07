@@ -1,0 +1,21 @@
+{
+  "name": "campus-hub-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --use-system-ca index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "cors": "^2.8.6",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "@types/node": "^26.6.11",
+    "@types/express": "^5.0.6",
+    "@types/cors": "^2.8.19"
+  }
+}

@@ -1,6 +1,8 @@
+import { eventTranslations } from './events';
 import { Language } from '../types/settings';
 
 const kk = {
+  ...eventTranslations.kk,
   favorites: "Сақталған жаңалықтар",
   newsLatest: "Соңғы жаңалықтар",
   newsSaved: "Сақталғандар",
@@ -200,6 +202,7 @@ export type TranslationKey = keyof typeof kk;
 type Dictionary = Record<TranslationKey, string>;
 
 const ru: Dictionary = {
+  ...eventTranslations.ru,
   favorites: "Сохранённые новости",
   newsLatest: "Последние новости",
   newsSaved: "Сохранённые",
@@ -396,6 +399,7 @@ const ru: Dictionary = {
 };
 
 const en: Dictionary = {
+  ...eventTranslations.en,
   favorites: "Saved news",
   newsLatest: "Latest news",
   newsSaved: "Saved",

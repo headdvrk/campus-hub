@@ -14,7 +14,8 @@ import { TranslationKey } from '../i18n/translations';
 import { useSettings } from './SettingsContext';
 
 // Campus Hub сервері (server/). Телефоннан: компьютердің IP мекенжайы немесе хостинг URL-і
-export const AUTH_API = (process.env.EXPO_PUBLIC_AUTH_API ?? 'http://localhost:3000').replace(/\/$/, '');
+import { AUTH_API } from '../config/api';
+export { AUTH_API } from '../config/api';
 const SESSION_KEY = '@campus_hub_session';
 
 type AuthResult = { error: TranslationKey | null };

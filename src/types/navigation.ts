@@ -11,6 +11,8 @@ export type MainTabParamList = {
 
 export type RootStackParamList = {
     EventRegistration: undefined;
+    Events: undefined;
+    EventsLab: undefined;
     Favorites: undefined;
   // Кірмеген пайдаланушы экрандары
   Login: undefined;

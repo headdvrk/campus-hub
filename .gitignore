@@ -45,3 +45,12 @@ server/.env
 server/data/
 
 /server/data/
+
+# Lab tooling and generated builds
+/test-results/
+/playwright-report/
+/campus_hub_flutter/.dart_tool/
+/campus_hub_flutter/build/
+/campus_hub_flutter/.flutter-plugins*
+
+/dist-native/

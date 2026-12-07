@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { StyleProp, Text, TextStyle } from 'react-native';
+import { StyleProp, Text, TextStyle, TextProps } from 'react-native';
 
 import { useSettings } from '../context/SettingsContext';
 import { AppTheme } from '../theme/themes';
@@ -9,7 +9,7 @@ type ColorKey = {
   [K in keyof AppTheme]: AppTheme[K] extends string ? K : never;
 }[keyof AppTheme];
 
-type Props = {
+type Props = Omit<TextProps, 'style'> & {
   children: ReactNode;
   variant?: TextVariant;
   color?: ColorKey;
@@ -26,6 +26,7 @@ export function AppText({
   center = false,
   numberOfLines,
   style,
+  ...textProps
 }: Props) {
   const { colors, scale } = useSettings();
   const { size, weight } = typography[variant];
@@ -33,6 +34,7 @@ export function AppText({
 
   return (
     <Text
+      {...textProps}
       numberOfLines={numberOfLines}
       style={[
         {
