@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "before": {
+    "moderate": 9,
+    "high": 4,
+    "critical": 1
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 0,
+    "critical": 0,
+    "total": 5
+  },
+  "remaining": [
+    "@expo/fingerprint",
+    "@expo/ngrok",
+    "expo",
+    "minimatch",
+    "uuid"
+  ],
+  "resolution": "Compatible updates applied; no force downgrade or incompatible overrides."
+}

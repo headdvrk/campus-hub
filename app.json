@@ -30,7 +30,8 @@
           "cameraPermission": "Профиль фотосын түсіру үшін камераға рұқсат беріңіз.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-font"
     ]
   }
 }

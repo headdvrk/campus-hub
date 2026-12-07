@@ -15,6 +15,7 @@ import { useSettings } from './SettingsContext';
 
 // Campus Hub сервері (server/). Телефоннан: компьютердің IP мекенжайы немесе хостинг URL-і
 import { AUTH_API } from '../config/api';
+import { createAuthClient, type ApiReply } from '../services/authClient';
 export { AUTH_API } from '../config/api';
 const SESSION_KEY = '@campus_hub_session';
 
@@ -58,24 +59,7 @@ const ERRORS: Record<string, TranslationKey> = {
   bad_faculty: 'errFaculty',
 };
 
-type ApiReply = { ok: boolean; status: number; data: Record<string, any> };
-
-async function api(path: string, body?: object, token?: string): Promise<ApiReply> {
-  try {
-    const res = await fetch(AUTH_API + path, {
-      method: body ? 'POST' : 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: body ? JSON.stringify(body) : undefined,
-      signal: AbortSignal.timeout(20000),
-    });
-    return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
-  } catch {
-    return { ok: false, status: 0, data: { error: 'network' } };
-  }
-}
+const api = createAuthClient(AUTH_API);
 
 const errorOf = (reply: ApiReply): TranslationKey =>
   reply.status === 0 ? 'authNetwork' : ERRORS[reply.data.error] ?? 'authUnknown';

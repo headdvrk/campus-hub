@@ -25,7 +25,7 @@ type Field = 'firstName' | 'lastName' | 'email' | 'phone' | 'faculty' | 'group' 
 
 export function RegisterScreen({ navigation }: Props) {
   const { t } = useSettings();
-  const { signUp } = useAuth();
+  const { signUp, isDemo } = useAuth();
 
   const [form, setForm] = useState({
     firstName: '',
@@ -285,7 +285,7 @@ export function RegisterScreen({ navigation }: Props) {
         loading={loading}
       />
       <AppText variant="caption" style={styles.note} center>
-        {t('authCodeNote')}
+        {t(isDemo ? 'demoModeHint' : 'authCodeNote')}
       </AppText>
     </AuthLayout>
   );

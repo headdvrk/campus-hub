@@ -3,24 +3,24 @@
   "metric": "component entry to first onLayout callback (not FPS or Profiler commit duration)",
   "samples": {
     "ScrollView": [
-      69.17,
-      92.94,
-      69.52,
-      70.85,
-      64.74
+      80.15,
+      87.52,
+      97.16,
+      73.75,
+      82.24
     ],
     "FlatList": [
-      16.61,
-      13.03,
-      12.66,
-      13.31,
-      13.73
+      14.84,
+      11.31,
+      12.73,
+      13.36,
+      12.4
     ]
   },
   "median": {
-    "ScrollView": 69.52,
-    "FlatList": 13.31
+    "ScrollView": 82.24,
+    "FlatList": 12.73
   },
-  "api": "17.39 / 3.92 / 2.93 / 3.14 / 5.4 · Медиана: 3.92 мс",
+  "api": "16.23 / 3.55 / 3.02 / 2.52 / 9.02 · Медиана: 3.55 мс",
   "scrolling": "Both lists scrolled without a page exception in five runs; subjective native smoothness was not measured."
 }

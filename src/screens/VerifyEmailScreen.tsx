@@ -13,9 +13,8 @@ import { errorFeedback } from '../utils/motion';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'VerifyEmail'>;
 
-// Supabase әдепкіде 6 таңбалы код жібереді (жоба баптауында 6–10 болуы мүмкін)
-const MIN_CODE = 6;
-const MAX_CODE = 10;
+// Campus Hub Node.js сервері дәл 6 таңбалы код береді.
+const CODE_LENGTH = 6;
 const RESEND_SECONDS = 60;
 
 export function VerifyEmailScreen({ route, navigation }: Props) {
@@ -37,7 +36,7 @@ export function VerifyEmailScreen({ route, navigation }: Props) {
   }, [cooldown]);
 
   const handleVerify = async () => {
-    if (code.length < MIN_CODE) {
+    if (code.length !== CODE_LENGTH) {
       errorFeedback();
       setError('errCode');
       return;
@@ -61,7 +60,7 @@ export function VerifyEmailScreen({ route, navigation }: Props) {
       setError(result.error);
       return;
     }
-    setInfo('authCodeResent');
+    setInfo(isDemo ? 'authDemoCodeResent' : 'authCodeResent');
     setCooldown(RESEND_SECONDS);
     setCode('');
   };
@@ -69,7 +68,7 @@ export function VerifyEmailScreen({ route, navigation }: Props) {
   return (
     <AuthLayout
       title={t('authVerifyTitle')}
-      subtitle={t('authVerifySubtitle', { email })}
+      subtitle={t(isDemo ? 'authVerifyDemoSubtitle' : 'authVerifySubtitle', { email })}
       onBack={() => navigation.goBack()}
     >
       <View style={styles.iconWrap}>
@@ -88,7 +87,7 @@ export function VerifyEmailScreen({ route, navigation }: Props) {
       <TextInput
         value={code}
         onChangeText={(text) => {
-          setCode(text.replace(/\D/g, '').slice(0, MAX_CODE));
+          setCode(text.replace(/\D/g, '').slice(0, CODE_LENGTH));
           setError(null);
         }}
         placeholder="••••••"
@@ -98,7 +97,7 @@ export function VerifyEmailScreen({ route, navigation }: Props) {
         keyboardType="number-pad"
         autoComplete="one-time-code"
         textContentType="oneTimeCode"
-        maxLength={MAX_CODE}
+        maxLength={CODE_LENGTH}
         autoFocus
         returnKeyType="done"
         onSubmitEditing={handleVerify}
